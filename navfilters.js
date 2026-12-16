@@ -133,11 +133,12 @@
   /* ---------- contador de tasks em atraso ("Minhas Tasks (48)") ----------
      O CRM não dá este número diretamente: abre /tasks num iframe escondido e muito alto (para a tabela
      desenhar todas as linhas), aplica o filtro do Owner e conta as linhas "Overdue".
-     O resultado fica no chrome.storage (partilhado entre separadores) e é atualizado de 15 em 15 min
-     e depois de cada clique em "Minhas Tasks". */
-  const COUNT_EVERY = 15 * 60 * 1000;
+     O resultado fica no chrome.storage (partilhado entre separadores) e é atualizado de 2 em 2 min,
+     depois de cada clique em "Minhas Tasks" e poucos segundos depois de cada "Save" no CRM. */
+  const COUNT_EVERY = 2 * 60 * 1000;
   let count = null; // { n, more, ts }
   let counting = false;
+  let again = false; // pedido de recontagem que chegou a meio de outra
   chrome.storage.local.get('tasksOverdue', v => { count = v.tasksOverdue || null; paintCount(); });
   chrome.storage.onChanged.addListener(ch => { if (ch.tasksOverdue) { count = ch.tasksOverdue.newValue || null; paintCount(); } });
 
@@ -161,11 +162,13 @@
   }
 
   async function refreshCount(force) {
-    if (dead() || counting || document.hidden && !force) return;
+    if (dead()) return;
+    if (counting) { if (force) again = true; return; }
+    if (document.hidden && !force) return;
     if (!force && count && Date.now() - count.ts < COUNT_EVERY) return;
     // um só separador de cada vez
     const lock = (await store.get('tasksCountLock')).tasksCountLock || 0;
-    if (Date.now() - lock < 60000) return;
+    if (Date.now() - lock < 60000) { if (force) setTimeout(() => safeRefresh(true), 15000); return; }
     await store.set({ tasksCountLock: Date.now() });
     counting = true;
     const f = document.createElement('iframe');
@@ -190,6 +193,7 @@
       f.remove();
       counting = false;
       store.set({ tasksCountLock: 0 });
+      if (again) { again = false; setTimeout(() => safeRefresh(true), 1000); }
     }
   }
 
@@ -311,7 +315,16 @@
   timers.push(setInterval(() => { if (!dead()) { decorate(); paintCount(); } }, 2000));
   decorate();
   setTimeout(() => safeRefresh(false), 8000);
-  timers.push(setInterval(() => safeRefresh(false), 60 * 1000));
+  timers.push(setInterval(() => safeRefresh(false), 30 * 1000));
+  // depois de gravar algo no CRM (registo de chamada, task…) reconta logo — o clique automático dos
+  // botões NA / ligar em… também passa por aqui
+  let soon = null;
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button');
+    if (!b || !/^(Save|Complete|Done|Mark as (done|complete))\b/i.test((b.innerText || '').trim())) return;
+    clearTimeout(soon);
+    soon = setTimeout(() => safeRefresh(true), 4000);
+  }, true);
   const safeWatch = () => { if (!dead()) watchLeads().catch(() => { watching = false; }); };
   setTimeout(safeWatch, 5000);
   timers.push(setInterval(safeWatch, WATCH_EVERY));
