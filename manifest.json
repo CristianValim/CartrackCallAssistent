@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Cartrack Assistente de Chamada",
+  "version": "1.23.7",
+  "description": "No MiCRM: registo de chamada rápido (NA, ligar em…), fila de atrasadas, painel Hoje, resumo do lead, avisos de leads novos e call backs, melhores leads do Hunting Pool.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://crm-pt.karooooo.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://crm-pt.karooooo.com/*"
+      ],
+      "css": [
+        "dark.css"
+      ],
+      "js": [
+        "darkmode.js"
+      ],
+      "run_at": "document_start",
+      "exclude_matches": [
+        "https://crm-pt.karooooo.com/api/*"
+      ]
+    },
+    {
+      "matches": [
+        "https://crm-pt.karooooo.com/*"
+      ],
+      "js": [
+        "profiles.js",
+        "crm.js",
+        "calllog.js",
+        "contactname.js",
+        "wppcontact.js",
+        "navfilters.js",
+        "overdueopen.js",
+        "worklist.js",
+        "leadsummary.js",
+        "huntpool.js"
+      ],
+      "run_at": "document_idle",
+      "exclude_matches": [
+        "https://crm-pt.karooooo.com/api/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "side_panel": {
+    "default_path": "options.html"
+  },
+  "action": {
+    "default_title": "Assistente de Chamada — Opções",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  }
+}

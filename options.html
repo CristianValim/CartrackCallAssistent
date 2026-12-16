@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Assistente de Chamada — Opções</title>
+<style>
+  body{font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;background:#15181e;color:#e7e9ee;margin:0;padding:28px;font-size:14px}
+  .w{max-width:820px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}h1 span{color:#f47b20}
+  h2{font-size:15px;margin:0 0 12px}
+  .mut{color:#9aa1ad}
+  .card{background:#1f232c;border:1px solid #333845;border-radius:12px;padding:18px;margin:18px 0}
+  label{display:block;color:#9aa1ad;font-size:13px;margin:12px 0 5px}
+  input[type=text],select,textarea{width:100%;box-sizing:border-box;background:#14171d;color:#e7e9ee;border:1px solid #3a4050;border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit}
+  textarea{min-height:90px;resize:vertical}
+  .chk{display:flex;gap:8px;align-items:center;color:#e7e9ee;margin:8px 0}
+  .chk input{width:auto}
+  .btns{display:flex;gap:10px;margin-top:16px}
+  button{border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+  .pri{background:#f47b20;color:#fff}.sec{background:#2a2f3a;color:#e7e9ee;border:1px solid #3a4050}
+  .ok{color:#6fdc9a;margin-left:8px;align-self:center}
+  input[type=number]{width:100%;box-sizing:border-box;background:#14171d;color:#e7e9ee;border:1px solid #3a4050;border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit}
+  /* no painel lateral do Chrome (estreito) */
+  @media (max-width:600px){ body{padding:12px;font-size:13px} .card{padding:12px;margin:12px 0} h1{font-size:18px} .btns{flex-wrap:wrap} }
+</style>
+</head>
+<body>
+<div class="w">
+  <h1><span>Cartrack</span> Assistente de Chamada</h1>
+  <div class="mut">Opções da extensão. As alterações aplicam-se logo no MiCRM depois de carregares em Guardar.</div>
+
+  <div class="card">
+    <h2>Geral</h2>
+    <label for="nome">O teu nome (filtro de "Minhas Tasks" e {comercial} na mensagem de WhatsApp)</label>
+    <input type="text" id="nome">
+    <label for="leadTeams">Equipas do botão "Entrada Leads" (uma por linha, tal como aparecem no filtro Lead owner do CRM)</label>
+    <textarea id="leadTeams" style="min-height:70px"></textarea>
+    <label class="chk"><input type="checkbox" id="leadWatch"> Vigiar a Entrada Leads de minuto a minuto e avisar com uma notificação quando entra um lead novo (precisa de um separador do MiCRM aberto)</label>
+    <label class="chk"><input type="checkbox" id="darkMode"> Modo escuro no MiCRM (se usares o modo escuro forçado do Chrome, este fica por cima e o CRM continua escuro)</label>
+    <h2 style="margin-top:18px">Dia de trabalho</h2>
+    <label for="dailyGoal">Objetivo diário de chamadas (painel "Hoje")</label>
+    <input type="number" id="dailyGoal" min="1" step="1">
+    <label class="chk"><input type="checkbox" id="queueAutoNext"> Fila de atrasadas: ao gravar a chamada, abrir logo o lead seguinte</label>
+    <label class="chk"><input type="checkbox" id="prospectEmail"> Fila (atrasadas / hunting): na PRIMEIRA chamada ao lead, se ficou "Not Answered" e tiver email, abrir o email de prospecção do CRM já preenchido antes de passar ao seguinte (tu carregas em "Save and Send")</label>
+    <label class="chk"><input type="checkbox" id="cbRemind"> Avisar com notificação à hora do call back só quando o cliente atendeu e pediu para ligar noutra hora (outcome "Busy / Call back later" ou "Follow up requested / Need more info")</label>
+    <h2 style="margin-top:18px">Registo de chamada — não atendeu</h2>
+    <label for="naOutcome">Outcome a escolher (tem de ser igual ao da lista do CRM)</label>
+    <input type="text" id="naOutcome">
+    <label for="naNote">Nota do botão NA</label><input type="text" id="naNote">
+    <label for="naWppNote">Nota do botão NA – WPP enviado</label><input type="text" id="naWppNote">
+    <h2 style="margin-top:18px">Registo de chamada — atendeu, ligar mais tarde</h2>
+    <label for="laterOutcome">Outcome a escolher (tem de ser igual ao da lista do CRM)</label>
+    <input type="text" id="laterOutcome">
+    <label for="laterNote">Nota (só entra se não tiveres escrito nenhuma; a hora do call back é acrescentada)</label>
+    <input type="text" id="laterNote">
+    <h2 style="margin-top:18px">Call back dos botões NA</h2>
+    <label class="chk"><input type="checkbox" id="cbOn"> Mudar o call back nos botões NA (antes da hora da tarde → mesmo dia à hora da tarde; depois → próximo dia útil à hora da manhã; salta fins de semana e feriados nacionais)</label>
+    <div style="display:flex;gap:12px"><div style="flex:1"><label for="cbAm">Hora da manhã</label><input type="text" id="cbAm"></div><div style="flex:1"><label for="cbPm">Hora da tarde</label><input type="text" id="cbPm"></div></div>
+    <div class="btns"><button class="pri" id="saveGeral">Guardar</button><span class="ok" id="okGeral"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Melhores do Hunting Pool</h2>
+    <div class="mut">Botão roxo na página Leads do MiCRM. Pontos de cada lead = campanha (abaixo) + tamanho provável pelo nome (S.A. +30, Grupo +15, logística/internacional +12, Lda +8, Unipessoal −12, nome próprio −20) + histórico (nunca ligado +8, 3–5 chamadas −10, mais de 5 −25, Validated +15).</div>
+    <label for="huntCamp">Pontos por campanha — uma por linha, "texto da campanha = pontos". Vale a primeira linha cujo texto aparece na campanha; "*" é para as outras.</label>
+    <textarea id="huntCamp" style="min-height:200px"></textarea>
+    <label for="huntTop">Quantos marca o botão "Selecionar top"</label>
+    <input type="number" id="huntTop" min="1" step="1">
+    <label for="huntTeam">ID da equipa do pool (o leadOwners=… do endereço da lista)</label>
+    <input type="text" id="huntTeam">
+    <div class="btns"><button class="pri" id="saveHunt">Guardar</button><button class="sec" id="resetHunt">Repor pontos originais</button><span class="ok" id="okHunt"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>Mensagem do botão "NA – WPP enviado"</h2>
+    <div class="mut">Cada mensagem começa com uma linha <b>## Título</b>. Variáveis: {saudacao} (Bom dia / Boa tarde / Boa noite), {nome}, {empresa}, {alvo}, {objetivo}, {comercial} e {campanha} (o produto da campanha do lead — Lead Campaign ou, se for vago, o adname do Metadata). Um título com "prospe" é escolhido nos leads de prospeção. Nos leads de marketing, um título "NA — …" com o produto (Vision/câmara, mota, frota, pesados, máquinas) é escolhido quando a campanha é desse produto; senão vai o título com "pedido" ou "informa".</div>
+    <label for="wppMode">Abrir em</label>
+    <select id="wppMode"><option value="app">WhatsApp do computador (aplicação)</option><option value="web">WhatsApp Web (no browser)</option></select>
+    <textarea id="wpp" style="min-height:300px;margin-top:10px"></textarea>
+    <div class="btns">
+      <button class="pri" id="saveWpp">Guardar mensagens</button>
+      <button class="sec" id="resetWpp">Repor as originais</button>
+      <span class="ok" id="okWpp"></span>
+    </div>
+  </div>
+
+</div>
+<script src="profiles.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

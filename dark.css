@@ -1,0 +1,29 @@
+/* Modo escuro do MiCRM (Assistente de Chamada).
+   O CRM é claro: inverte-se a página inteira com um filtro (leve: é feito pela placa gráfica) e
+   ajusta-se o brilho para o texto ficar bem legível (fundo ~#1c1c1c, texto quase branco).
+   Voltam a ser invertidos (= ficam com as cores originais): fotos, os elementos da extensão (.ca-ui)
+   e as zonas que já eram escuras no CRM (.ca-keepdark, marcadas pelo darkmode.js) — senão ficavam
+   brancas. O filtro de volta é o inverso exato do da página.
+   "color-scheme: dark" faz o Chrome não aplicar por cima o modo escuro forçado (flag). */
+html:not(.ca-nodark) {
+  color-scheme: dark !important;
+  background: #fff !important;
+  filter: invert(.9) hue-rotate(180deg) brightness(1.12) !important;
+}
+html:not(.ca-nodark) :is(img, video, picture, canvas, [style*="background-image"], .ca-ui, .ca-keepdark, iframe.ca-ifr) {
+  filter: invert(.992) hue-rotate(180deg) brightness(1.134) !important;
+}
+/* não inverter duas vezes o que está dentro de outra coisa já invertida */
+html:not(.ca-nodark) :is(.ca-ui, .ca-keepdark, picture) :is(.ca-ui, .ca-keepdark, img, video, canvas, [style*="background-image"]) {
+  filter: none !important;
+}
+/* emails e outros conteúdos em iframe: obrigar o conteúdo a desenhar-se em modo claro (texto preto),
+   para o filtro da página o pôr legível. Sem isto, com a página em "color-scheme: dark", o email
+   ficava com texto branco por cima do fundo branco do CRM → depois de invertido, tudo preto. */
+html:not(.ca-nodark) iframe {
+  color-scheme: light !important;
+}
+/* iframes que a extensão escurece por dentro (emails): a página não os inverte outra vez */
+html:not(.ca-nodark) iframe.ca-ifr {
+  color-scheme: dark !important;
+}

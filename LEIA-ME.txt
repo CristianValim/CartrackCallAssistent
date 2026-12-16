@@ -1,0 +1,264 @@
+CARTRACK ASSISTENTE DE CHAMADA — v1.23.7
+
+NOVO NA 1.23.7
+• Resumo do lead: nova linha "NA seguidas" com as chamadas Not Answered consecutivas mais recentes
+  (uma chamada atendida recomeça a contagem) e quantas faltam para 10, quando o CRM fecha o lead
+  sozinho. Ex.: "3 de 10 · fecha após mais 7 NA". A amarelo a partir de 4, a vermelho com ⚠ a partir de 7.
+
+NOVO NA 1.23.6
+• Painel "Hoje": atendidas (✓) e NA contam pelo CALL STATUS do registo da chamada
+  ("Answered" / "Not Answered"), já não pelo outcome. Se o status não estiver escolhido no Save,
+  usa o outcome como antes (outcome do NA = NA; outro = atendida).
+• Avisos de call back: só com call status "Answered" e outcome "Busy / Call back later" ou
+  "Follow up requested / Need more info".
+
+NOVO NA 1.23.5
+• Painel "Hoje": o contador 📄 de propostas só aumenta quando gravas a chamada com o outcome
+  "Quotation sent". A nota da chamada deixou de contar (palavras como "proposta" ou "orçamento"
+  na nota faziam contar a mais). Os botões + / − continuam a acertar à mão.
+
+NOVO NA 1.23.4
+• Corrigido: depois de gravar a chamada a fila podia ficar até ~25 s parada (à espera do histórico
+  para decidir o email de prospecção). Agora só espera quando é mesmo um candidato (NA, lead com email
+  e sem chamadas antigas conhecidas) e no máximo ~6 s; nos outros casos passa logo ao seguinte.
+
+NOVO NA 1.23.3 — AVISOS DE CALL BACK SÓ QUANDO O CLIENTE PEDE
+• A notificação "⏰ Call back" só é marcada quando o cliente atendeu e pediu para ligar noutra hora:
+  outcome "Busy / Call back later" ou "Follow up requested / Need more info", com a hora que puseste
+  no "Schedule a call back" do registo da chamada.
+• As chamadas NA (e os call backs automáticos das 10 h / 14 h) já não geram avisos.
+• Os lembretes guardados pelas versões anteriores são apagados ao atualizar, sem notificar.
+
+NOVO NA 1.23.2
+• Corrigido: o email de prospecção não abria depois de gravar com NA. A extensão comparava a hora da
+  chamada com a hora a que a ficha foi aberta (falhava, por exemplo, ao recarregar a página durante a
+  chamada). Agora usa o cartão de chamada mais recente do histórico: se está "Not answered" e não há
+  nenhuma chamada antes dela, abre o email.
+
+NOVO NA 1.23.1
+• O email de prospecção só abre se a chamada ficou com call status "Not Answered" (lido no cartão da
+  chamada no histórico do CRM). Chamadas atendidas seguem para o próximo lead como antes.
+
+NOVO NA 1.23 — EMAIL DE PROSPECÇÃO NA PRIMEIRA CHAMADA
+• Na fila (atrasadas e hunting), quando gravas a chamada e é a PRIMEIRA chamada ao lead (o histórico
+  do CRM não tem nenhuma chamada anterior) e o lead tem email nos contactos, a extensão abre o
+  "Email → Send an email" do próprio CRM já preenchido: destinatário (email do contacto), assunto
+  "Maior controlo e segurança da sua frota" e o texto de prospecção, por cima da tua assinatura.
+• NUNCA envia sozinha: revês e carregas em "Save and Send". Depois de enviado passa sozinha ao lead
+  seguinte. Se não quiseres enviar, fecha o email e carrega em "Próximo →" na barra.
+• Sem email, chamada atendida, ou se o lead já tinha chamadas, segue para o próximo como antes. Com "Quotation sent"
+  não abre (já vais enviar a proposta).
+• Ligar/desligar: Opções (⚙) → "Dia de trabalho".
+
+NOVO NA 1.22 — SEGURANÇA
+• Removida a pesquisa da empresa (Tavily/eInforma): a extensão só comunica com o MiCRM.
+• "Ligar já" só liga se o pedido vier da própria extensão (token de uso único, válido 2 min).
+
+
+INSTALAR
+1. Descompacta o ZIP numa pasta (ex.: Documentos\cartrack-assistente-chamada).
+2. No Chrome abre chrome://extensions e liga o "Modo de programador" (canto superior direito).
+3. Clica "Carregar sem compactação" e escolhe a pasta.
+4. Abre (ou recarrega) uma ficha de lead no MiCRM: aparece o painel à direita.
+
+ATUALIZAR
+Substitui os ficheiros da pasta pelos novos e clica no ↻ da extensão em chrome://extensions.
+As qualificações guardadas e os guiões editados mantêm-se.
+
+NOVO NA 1.21 — MELHORES DO HUNTING POOL
+• Na página Leads do MiCRM, ao lado do "Reset filters", aparece o botão roxo "🎯 Melhores do Pool".
+  Lê TODOS os leads da equipa "CC - Hunting Pool" de uma vez (cerca de 3 s, pela própria ligação do
+  CRM, sem abrir fichas) e ordena-os por pontos:
+    – campanha: Mercadorias 50 · Autocarros 45 · Transitários / Rent-a-cargo 40 · Rent-a-car 38 ·
+      Hiring Radar 35 · Pronto-socorro 30 · Transp. crianças 22 (acessório 12) · Táxis 8 · outras 15;
+    – tamanho provável pelo nome: S.A. +30 · Grupo/Holding +15 · logística/internacional/cargo +12 ·
+      Lda +8 · Unipessoal −12 · nome próprio (empresário em nome individual) −20;
+    – histórico: nunca ligado +8 · 3–5 chamadas −10 · mais de 5 −25 · estado Validated +15.
+  A coluna "Porquê" mostra as razões de cada um.
+• Filtros no painel: clicar numa campanha esconde-a/mostra-a, "só nunca ligados", "esconder nome
+  próprio / unipessoal", procurar pelo nome. 🚫 põe um lead de lado (não volta a aparecer na lista).
+• "Selecionar top 30" marca os 30 primeiros (o número muda-se nas Opções), ou marcas à mão.
+• "Atribuir N a mim" (pede um segundo clique) passa-os para o teu nome — o mesmo que o "Assign to"
+  do CRM. Depois confirma lendo o pool outra vez e diz quantos mudaram de dono.
+• Com "depois trabalhar em fila" ligado, abre logo o primeiro e usa a mesma barra das atrasadas
+  ("Hunting 1/30"): ao gravar a chamada passa ao seguinte.
+• Opções (⚙) → "Melhores do Hunting Pool": pontos por campanha, quantos marca o "top" e a equipa.
+• O tamanho real da empresa não existe no CRM (Market Potential e Industry vêm vazios nestes leads):
+  a extensão estima-o pelo nome. S.A. e nomes com logística/internacional são quase sempre maiores.
+
+NOVO NA 1.20.5
+• Corrigido: depois de atualizar a extensão sem recarregar o MiCRM, botões como o ✕ "Terminar a
+  fila" ficavam desenhados mas sem responder (eram da versão antiga). Agora a versão nova apaga a
+  interface antiga e desenha-a de novo, e o código antigo pára sozinho.
+
+NOVO NA 1.20.4
+• Resumo do lead grande deixa de empurrar a Call Task para cima: ocupa só o espaço até ao fundo do
+  ecrã e, se não couber, tem scroll próprio.
+
+NOVO NA 1.20.3
+• Emails no CRM em modo escuro: fundo escuro e letra clara (as imagens e a assinatura ficam normais),
+  com ou sem o modo escuro forçado do Chrome.
+• Cores novas, mais sóbrias, no resumo do lead, na barra da fila de atrasadas e no painel "Hoje"
+  (cinzento-escuro com contornos discretos; verde/vermelho/amarelo suaves).
+
+NOVO NA 1.20.2
+• As propostas (PDF) e outros ficheiros abertos a partir do CRM já não ficam escuros/invertidos:
+  a extensão não atua nos endereços de ficheiros do CRM (…/api/…).
+
+NOVO NA 1.20.1
+• Modo escuro com mais contraste (fundo mais escuro, texto mais claro, cores mais vivas).
+• As zonas que já eram escuras no CRM (ex.: cabeçalho "All Open Tasks & Events", janela da
+  chamada) deixam de ficar brancas: a extensão deteta-as e mantém-nas escuras.
+• Emails abertos no CRM voltam a estar legíveis. Com o modo escuro forçado do Chrome ligado, o
+  corpo do email aparece claro (como papel); sem ele, aparece escuro.
+
+NOVO NA 1.20 — MODO ESCURO
+• O MiCRM fica escuro pela própria extensão (ligado por defeito; Opções → "Modo escuro no MiCRM").
+  É um filtro de cor aplicado à página inteira pela placa gráfica: não pesa, não percorre elementos.
+  Fotos e os elementos da extensão mantêm as cores certas.
+• Funciona com ou sem o modo escuro forçado do Chrome (flag): no MiCRM a extensão diz ao Chrome que
+  a página já é escura, por isso ele não a inverte outra vez.
+• Botões do registo de chamada mais escuros e discretos (ligar em… azul-acinzentado, NA vermelho
+  escuro, NA – WPP verde escuro), com realce ao passar o rato.
+• Resumo do lead: a chamada que está a decorrer (ainda sem estado) já não conta como atendida.
+
+NOVO NA 1.19.3
+• O resumo do lead lê o histórico TODO: ao abrir a ficha, a extensão abre uma cópia escondida da
+  página (alta o suficiente para o CRM desenhar todas as atividades) e junta tudo — não precisas de
+  fazer scroll. Enquanto lê aparece "a ler o histórico todo…" (2–3 s).
+• Conta também as chamadas antigas registadas à mão ("logged a call") e mostra "Já foi perdido"
+  com o motivo, se o lead já esteve em Lost. Atividades de sistema (atribuições, fases) não contam
+  como "último contacto".
+
+NOVO NA 1.19.2
+• Lembretes de call back mais seguros: ao atualizar a extensão ou reabrir o Chrome, os call backs
+  guardados voltam a ser marcados. Se o Chrome estava fechado à hora marcada, o aviso aparece
+  quando o abres ("Call back em atraso", até 12 h depois).
+• Resumo do lead: as notas deixam de mostrar os tempos do áudio da chamada ("00:00 00:29").
+
+NOVO NA 1.19.1 — FILA DE ATRASADAS
+• Gravar a chamada com o outcome "Quotation sent" NÃO passa ao lead seguinte: a barra mostra
+  "📄 proposta: cria e envia o email, depois →" e o botão laranja "Próximo →". Carregas nele quando
+  tiveres enviado a proposta.
+• A troca de lead depois de gravar é mais rápida: muda de ficha sem recarregar a página do CRM
+  (cerca de 1 s). Se o CRM não reagir, recarrega como antes.
+
+NOVO NA 1.19 — MAIS SIMPLES
+• O ícone da extensão abre agora só as OPÇÕES (no painel lateral). Saíram o guião, a qualificação/
+  validação e o separador de WhatsApp.
+• RESUMO DO LEAD na própria ficha do MiCRM, por baixo das tasks (coluna da direita):
+  chamadas (atendidas / NA), proposta enviada (pelo histórico ou pela fase Quoted em diante),
+  fase atual, emails, último contacto, quando o lead entrou e o detalhe das chamadas atendidas
+  (data, duração, outcome e nota) e das notas. Atualiza sozinho quando gravas uma chamada.
+• REGISTO DE CHAMADA: saiu o botão "Texto de validação". Em cima, de ponta a ponta, o bloco
+  "Atendeu, ocupado – ligar em:" (15 min · 30 min · 1 h · 2 h · 3 h · Amanhã · x h);
+  por baixo os botões NA e NA – WPP enviado, metade cada.
+• A mensagem do "NA – WPP enviado" continua a editar-se nas Opções.
+
+NOVO NA 1.18 — DIA DE TRABALHO
+• FILA DE ATRASADAS: em "Minhas Tasks" há o botão verde "▶ Trabalhar atrasadas". Lê as tasks em
+  Overdue (com os filtros aplicados), põe primeiro os leads de marketing (Google, Facebook, site,
+  Vision…), depois os outros e no fim os de base de dados (DB-IMT, Prospecting), e dentro de cada
+  grupo os mais antigos primeiro. Abre o primeiro lead neste separador.
+  Na ficha aparece em baixo a barra "Atrasadas 3/51" com ← Anterior · Saltar → · ✕ Terminar.
+  Quando gravas o registo de chamada (Save, NA, NA – WPP, Atendeu – ligar em…), abre sozinho o
+  lead seguinte. A fila fica guardada: se fechares o Chrome, continua onde ficaste.
+  O "↗ Abrir atrasadas" também passa a abrir por esta ordem.
+• PAINEL "HOJE": na barra de cima, à esquerda do "+ New Lead": chamadas/objetivo com barra de
+  progresso, atendidas (✓), NA e propostas (📄). Conta cada Save do registo de chamada. As propostas
+  contam quando o outcome ou a nota falam de proposta; os botões + / − acertam à mão.
+  Recomeça do zero todos os dias. O objetivo muda-se nas Opções (por defeito 60).
+• LEMBRETE DE CALL BACK: quando gravas uma chamada ATENDIDA com call back (ex.: "ligar em 1 h"),
+  à hora marcada aparece uma notificação do Windows "⏰ Call back: nome do lead".
+  Os call backs automáticos do NA não avisam (seriam demasiados).
+• "📞 LIGAR JÁ" nas notificações (lead novo e call back): abre a ficha e carrega no "Call now"
+  da task. O botão "Abrir ficha" (ou clicar na notificação) só abre a ficha.
+• HISTÓRICO EM RESUMO: no painel lateral, por cima das abas, uma linha como
+  "🕘 2 chamadas (2 NA) · 1 email · proposta a 2/12 · último contacto hoje".
+• Opções (⚙) → "Dia de trabalho": objetivo diário, abrir logo o lead seguinte, avisos de call back.
+
+NOVO NA 1.17 — AVISO DE LEAD NOVO NA ENTRADA LEADS
+• De minuto a minuto a extensão vê a Entrada Leads (com o filtro das equipas, escondida, sem mexer
+  na página onde estás) e, se entrar um lead novo, mostra uma notificação do Windows/Chrome com o
+  nome e a campanha. Aparece mesmo que estejas noutro separador ou noutra aplicação.
+• Clicar na notificação abre a ficha do lead. A notificação fica no ecrã até clicares ou a fechares.
+• Precisa de pelo menos um separador do MiCRM aberto no Chrome (pode estar em segundo plano).
+• Na primeira vez só memoriza os leads que já lá estão — avisa só dos que entrarem depois.
+• Ligar/desligar: Opções (⚙) → "Vigiar a Entrada Leads…".
+• Se não aparecer nada: no Windows, Definições → Sistema → Notificações → Google Chrome ligado
+  (e o "Não incomodar"/"Assistente de concentração" desligado).
+
+NOVO NA 1.16.1
+• Corrigido: deixam de aparecer erros "Extension context invalidated" nas páginas do MiCRM que
+  estavam abertas quando a extensão foi atualizada. Depois de atualizar, recarrega (F5) essas páginas.
+
+NOVO NA 1.16 — ABRIR TASKS EM ATRASO
+• Em "Minhas Tasks", ao lado do "Reset filters", aparece o botão laranja "↗ Abrir atrasadas":
+  abre num separador novo (em segundo plano, logo a seguir ao atual) cada lead com task em Overdue.
+• Usa a lista com os filtros que estão aplicados. Um lead com várias tasks em atraso abre só uma vez.
+• Com mais de 10 leads pede confirmação: o botão fica vermelho, clica outra vez em 6 segundos.
+• Se a lista tiver mais tasks do que as mostradas na página (ex.: "1 - 100 of 140"), avisa —
+  aumenta o "Show … rows" antes de clicar.
+
+NOVO NA 1.15 — LIGAR EM 15 MIN / 30 MIN / 1 H…
+• No registo de chamada, o "Atendeu – ligar mais tarde" passa a "Atendeu – ligar em:" com botões
+  15 min · 30 min · 1 h · 2 h · 3 h · Amanhã, e uma caixa "x h" para outro número de horas.
+  Um clique marca Answered + "Busy / Call back later", o call back e grava.
+• As horas são arredondadas para cima aos 5 minutos. "Amanhã" = próximo dia útil à hora da manhã
+  das Opções (salta fins de semana e feriados). Passa o rato por cima de um botão para ver a hora exata.
+
+NOVO NA 1.14 — WHATSAPP AO LADO DO NÚMERO
+• No cartão de contacto da ficha, ao lado de cada número de telefone, aparece um botão verde
+  redondo: abre a conversa com esse número no WhatsApp do computador (sem escrever nada).
+• Se nas Opções escolheres "Abrir em: WhatsApp Web", abre no browser.
+• Números que não parecem telemóvel (fixos) ficam com o botão mais claro.
+
+NOVO NA 1.13
+• Contador no separador "Minhas Tasks": bolinha vermelha com o n.º de tasks em atraso (Overdue).
+  Atualiza sozinho de 15 em 15 minutos (abre as Tasks escondidas, filtra e conta) e depois de cada
+  clique em "Minhas Tasks". Passa o rato por cima para ver a hora da última atualização.
+• Registo de chamada: botão azul "Atendeu – ligar mais tarde" com a hora do call back ao lado
+  (por defeito daqui a 2 h). Marca Answered + "Busy / Call back later", marca o call back
+  e grava. Se já escreveste uma nota, fica a tua; senão escreve "Ocupado, pediu para ligar
+  mais tarde — hoje às 14:00". Outcome e nota mudam-se nas Opções.
+
+NOVO NA 1.12 — ENTRADA LEADS
+• O separador "Leads" da barra de cima passa a "Entrada Leads": abre os Leads já com o filtro
+  Lead owner → Assigned to → CC - Entrada de Leads, CC - Entrada Vision (B2B) e CC - Entrada Vision (B2C).
+• As equipas mudam-se nas Opções (⚙) → "Equipas do botão Entrada Leads", uma por linha.
+• Ctrl+clique (ou clique do meio) abre os Leads normais noutro separador, sem filtro.
+
+NOVO NA 1.11 — MINHAS TASKS
+• O separador "Tasks" da barra de cima do MiCRM passa a "Minhas Tasks": abre as tasks já com
+  o filtro Owner → Assigned to → o teu nome (o das Opções, "O teu nome").
+• Ctrl+clique (ou clique do meio) abre as Tasks normais noutro separador, sem filtro.
+• O CRM não guarda este filtro, por isso é aplicado em cada clique.
+
+NOVO NA 1.10 — WHATSAPP PELA CAMPANHA
+• Nos leads de marketing, a mensagem de WhatsApp é escolhida pela campanha do lead:
+  primeiro o Lead Campaign; se for vago (ex.: "Facebook - B2B"), o adname do Metadata
+  (ex.: "AI Vision Camera | Video - AI 03" → mensagem das câmaras Vision).
+• Modelos novos: "NA — Vision (câmaras)", "NA — GPS para mota", "NA — gestão de frota".
+  Se não houver modelo do produto, vai o "NA — pedido de informação" com a variável {campanha}.
+• No cartão "De onde veio" aparece a linha "Anúncio" quando a campanha veio do Metadata.
+• Se já tinhas editado as mensagens nas Opções, carrega em "Repor as originais" para receber
+  os modelos novos.
+
+NOVO NA 1.9 — NOME DO CONTACTO
+• No cabeçalho CONTACTS da ficha aparece o botão "⤵ Nome do lead": copia o nome do lead
+  (ex.: "Nelson Marco") para o First name / Last name do contacto principal e grava.
+  Se o contacto já tiver outro nome, pede um segundo clique para confirmar.
+
+NOVO NA 1.8
+• Tipo de viatura e distrito deixaram de existir na validação/qualificação e no "Preencher no CRM".
+  Validação de empresas sem o cabeçalho "Prospeção … — EMPRESA".
+
+O QUE FAZ
+• Origem & Guião: lê a campanha, a pesquisa no Google, o dispositivo e há quanto tempo o lead entrou;
+  escolhe o guião certo (mota, carro, frota, pesados, máquinas, genérico) com abertura, perguntas,
+  argumentos, objeções e fecho.
+• Qualificação: preenches com cliques durante a chamada; gera o resumo e, no botão
+  "Preencher no CRM", grava Distrito, Concorrência, Fim do contrato, Customer problem,
+  Remarks (opcional) e Tipo de lead. "Copiar nota" dá-te o texto para o botão Note.
+• Por defeito não substitui campos que já têm valor.
+• O ⚙ abre as opções: o teu nome e a edição dos guiões.
