@@ -38,6 +38,11 @@
     $('wpp').value = pitchToText((settings.wpp && settings.wpp.length) ? settings.wpp : CA.WPP);
   }
 
+  // o botão 🔔 do painel lateral muda a mesma opção: mantém a caixa sincronizada
+  chrome.storage.onChanged.addListener(ch => {
+    if (ch.settings) $('leadWatch').checked = (ch.settings.newValue || {}).leadWatch !== false;
+  });
+
   $('wppMode').addEventListener('change', async () => {
     const v = await get('settings');
     settings = Object.assign({}, v.settings || {}, { wppMode: $('wppMode').value });

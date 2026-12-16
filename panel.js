@@ -11,7 +11,7 @@
   const S = {
     leadId: null, info: null, cls: null, profileId: 'generico', tab: 'origem', form: null, touched: false,
     settings: {}, profiles: {}, drafts: {}, done: {}, collapsed: false,
-    applying: false, log: [], applyOff: {}, overwrite: false
+    applying: false, log: [], applyOff: {}, overwrite: false, watchOn: true
   };
   let host, root;
 
@@ -29,6 +29,8 @@
   .hd .t small{display:block;font-weight:400;color:#9aa1ad;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
   .ib{background:transparent;border:1px solid #3a4050;color:#cfd3db;border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:14px}
   .ib:hover{background:#2a2f3a}
+  .ib.off{opacity:.55}
+  .empty .ib{position:absolute;top:10px;right:12px}
   .tabs{display:flex;border-bottom:1px solid #333845}
   .tabs button{flex:1;background:none;border:0;color:#9aa1ad;padding:9px 0;cursor:pointer;font-size:13px;font-weight:600;border-bottom:2px solid transparent}
   .tabs button.on{color:#fff;border-bottom-color:#f47b20}
@@ -419,13 +421,27 @@
     return `<div class="hist">🕘 ${parts.join(' · ')}</div>`;
   }
 
+  // alertas de leads novos na Entrada Leads (a mesma opção de Opções → "Vigiar a Entrada Leads…")
+  function watchBtn() {
+    return S.watchOn
+      ? '<button class="ib" data-act="watch" title="Alertas de leads novos: LIGADOS (clica para desligar)">🔔</button>'
+      : '<button class="ib off" data-act="watch" title="Alertas de leads novos: DESLIGADOS (clica para ligar)">🔕</button>';
+  }
+  async function toggleWatch() {
+    const cur = (await store.get('settings')).settings || {};
+    const on = cur.leadWatch === false;
+    await store.set({ settings: Object.assign(cur, { leadWatch: on }) });
+    S.watchOn = on; render();
+    toast(on ? 'Alertas de leads novos ligados' : 'Alertas de leads novos desligados');
+  }
+
   function render() {
     if (!root) return;
     const wrap = root.querySelector('.wrap');
     const prevBody = root.querySelector('.body');
     const scroll = prevBody ? prevBody.scrollTop : 0;
     if (!S.info) {
-      wrap.innerHTML = `<div class="empty"><div style="font-size:34px">📞</div><b>Assistente de Chamada</b><div>${esc(S.msg || 'A ler a ficha…')}</div>
+      wrap.innerHTML = `<div class="empty" style="position:relative">${watchBtn()}<div style="font-size:34px">📞</div><b>Assistente de Chamada</b><div>${esc(S.msg || 'A ler a ficha…')}</div>
         <button class="btn sec" style="width:auto;padding:8px 16px" data-act="resync">↻ Tentar de novo</button></div>`;
       return;
     }
@@ -433,6 +449,7 @@
       <div class="panel">
         <div class="hd">
           <div class="t">Assistente de Chamada<small>${esc(S.info.name || 'Lead')}</small></div>
+          ${watchBtn()}
           <button class="ib" data-act="refresh" title="Voltar a ler a ficha">↻</button>
           <button class="ib" data-act="settings" title="Opções e guiões">⚙</button>
         </div>
@@ -466,6 +483,7 @@
     else if (act === 'tab') { S.tab = el.dataset.tab; render(); const b = root.querySelector('.body'); if (b) b.scrollTop = 0; }
     else if (act === 'refresh') { try { await refreshInfo(); render(); toast('Ficha relida'); } catch (e) { toast(e.message); } }
     else if (act === 'settings') { chrome.runtime.openOptionsPage(); }
+    else if (act === 'watch') { await toggleWatch(); }
     else if (act === 'q') { const k = S.leadId + ':' + S.profileId + ':' + el.dataset.n; S.done[k] = !S.done[k]; render(); }
     else if (act === 'copy') { const p = S.profiles[S.profileId]; copy(fill(p[el.dataset.src])); }
     else if (act === 'pick') {
@@ -563,6 +581,7 @@
   async function loadSettings() {
     const v = await store.get(['settings', 'profiles', 'drafts', 'ui']);
     S.settings = Object.assign({ nome: 'Cristian Silva', overwrite: false, remarks: false }, v.settings || {});
+    S.watchOn = S.settings.leadWatch !== false;
     S.profiles = CA.mergeProfiles(v.profiles || {});
     S.drafts = v.drafts || {};
   }
@@ -598,6 +617,7 @@
     setTimeout(async () => { if (S.leadId === id && !S.applying) { await refreshInfo().catch(() => {}); render(); publishNote(); } }, 1800);
   }
 
+  store.get('settings').then(v => { S.watchOn = ((v && v.settings) || {}).leadWatch !== false; if (root) render(); });
   function hide(msg) { ensureHost(); S.leadId = null; S.info = null; S.msg = msg; render(); }
   function loading() { ensureHost(); if (!S.info) { S.msg = 'A ler a ficha…'; render(); } }
 
@@ -611,6 +631,10 @@
   }
 
   chrome.storage.onChanged.addListener(async (ch) => {
+    if (ch.settings) {
+      const on = (ch.settings.newValue || {}).leadWatch !== false;
+      if (on !== S.watchOn) { S.watchOn = on; if (!S.leadId) render(); }
+    }
     if (!S.leadId || (!ch.settings && !ch.profiles)) return;
     const v = await store.get(['settings', 'profiles']);
     S.settings = Object.assign({ nome: 'Cristian Silva', overwrite: false, remarks: false }, v.settings || {});

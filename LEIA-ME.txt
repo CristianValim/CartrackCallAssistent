@@ -184,7 +184,7 @@ NOVO NA 1.17 — AVISO DE LEAD NOVO NA ENTRADA LEADS
 • Clicar na notificação abre a ficha do lead. A notificação fica no ecrã até clicares ou a fechares.
 • Precisa de pelo menos um separador do MiCRM aberto no Chrome (pode estar em segundo plano).
 • Na primeira vez só memoriza os leads que já lá estão — avisa só dos que entrarem depois.
-• Ligar/desligar: Opções (⚙) → "Vigiar a Entrada Leads…".
+• Ligar/desligar: botão 🔔/🔕 no topo do painel lateral, ou Opções (⚙) → "Vigiar a Entrada Leads…" (é a mesma opção).
 • Se não aparecer nada: no Windows, Definições → Sistema → Notificações → Google Chrome ligado
   (e o "Não incomodar"/"Assistente de concentração" desligado).
 
