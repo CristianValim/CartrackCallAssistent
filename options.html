@@ -19,6 +19,9 @@
   button{border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
   .pri{background:#f47b20;color:#fff}.sec{background:#2a2f3a;color:#e7e9ee;border:1px solid #3a4050}
   .ok{color:#6fdc9a;margin-left:8px;align-self:center}
+  .watchq{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:10px 14px;text-align:left;background:#1f232c;color:#e7e9ee;border:1px solid #333845}
+  .watchq .ic{font-size:18px}.watchq .st{margin-left:auto;font-size:12px;padding:3px 9px;border-radius:20px;background:#1f8f4e;color:#fff}
+  .watchq.off .st{background:#5a6070}.watchq.off{color:#9aa1ad}
   input[type=number]{width:100%;box-sizing:border-box;background:#14171d;color:#e7e9ee;border:1px solid #3a4050;border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit}
   /* no painel lateral do Chrome (estreito) */
   @media (max-width:600px){ body{padding:12px;font-size:13px} .card{padding:12px;margin:12px 0} h1{font-size:18px} .btns{flex-wrap:wrap} }
@@ -28,6 +31,7 @@
 <div class="w">
   <h1><span>Cartrack</span> Assistente de Chamada</h1>
   <div class="mut">Opções da extensão. As alterações aplicam-se logo no MiCRM depois de carregares em Guardar.</div>
+  <button type="button" class="watchq" id="watchQuick" title="Liga/desliga já, sem precisar de Guardar"><span class="ic">🔔</span><span>Alertas de leads novos</span><span class="st">Ligados</span></button>
 
   <div class="card">
     <h2>Geral</h2>

@@ -38,9 +38,23 @@
     $('wpp').value = pitchToText((settings.wpp && settings.wpp.length) ? settings.wpp : CA.WPP);
   }
 
-  // o botão 🔔 do painel lateral muda a mesma opção: mantém a caixa sincronizada
+  // botão rápido 🔔/🔕 no topo: liga/desliga os alertas de leads novos já, sem Guardar
+  // (é a mesma opção da caixa "Vigiar a Entrada Leads…"; as duas ficam sincronizadas)
+  function paintWatch(on) {
+    const b = $('watchQuick');
+    b.classList.toggle('off', !on);
+    b.querySelector('.ic').textContent = on ? '🔔' : '🔕';
+    b.querySelector('.st').textContent = on ? 'Ligados' : 'Desligados';
+  }
+  $('watchQuick').addEventListener('click', async () => {
+    const cur = (await get('settings')).settings || {};
+    await set({ settings: Object.assign(cur, { leadWatch: cur.leadWatch === false }) });
+  });
+  get('settings').then(v => paintWatch(((v && v.settings) || {}).leadWatch !== false));
   chrome.storage.onChanged.addListener(ch => {
-    if (ch.settings) $('leadWatch').checked = (ch.settings.newValue || {}).leadWatch !== false;
+    if (!ch.settings) return;
+    const on = (ch.settings.newValue || {}).leadWatch !== false;
+    $('leadWatch').checked = on; paintWatch(on);
   });
 
   $('wppMode').addEventListener('change', async () => {

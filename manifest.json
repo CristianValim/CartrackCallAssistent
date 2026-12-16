@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Cartrack Assistente de Chamada",
-  "version": "1.23.8",
+  "version": "1.23.9",
   "description": "No MiCRM: registo de chamada rápido (NA, ligar em…), fila de atrasadas, painel Hoje, resumo do lead, avisos de leads novos e call backs, melhores leads do Hunting Pool.",
   "permissions": [
     "storage",
